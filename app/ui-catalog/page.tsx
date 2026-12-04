@@ -3,9 +3,9 @@ import UniversalLink from "library/link"
 import { PageCommitSignal } from "library/link/usePageTransition"
 import { css, f, styled } from "library/styled"
 
-import Colors from "./Colors"
-import Components from "./Components"
-import TextStyles from "./TextStyles"
+import Colors from "./components/Colors"
+import Components from "./components/Components"
+import TextStyles from "./components/TextStyles"
 
 export default function UICatalog() {
 	return (

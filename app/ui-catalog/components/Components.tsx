@@ -5,29 +5,20 @@ import { css, f, styled } from "library/styled"
 
 import { catalogLine } from "./catalogStyles"
 import CollapsibleGroup from "./CollapsibleGroup"
-import { faqItems } from "./components/dummyData"
-import FormFieldsDemo from "./components/FormFieldsDemo"
-import Specimen from "./components/Specimen"
+import { faqItems } from "./dummyData"
+import FormFieldsDemo from "./FormFieldsDemo"
+import Specimen from "./Specimen"
 
-/**
- * live examples of the site's components, filled with dummy data from
- * ./components/dummyData. add a group here when you build a new component.
- */
 export default function Components() {
 	return (
 		<Wrapper>
 			<SectionTitle>Components</SectionTitle>
 
-			{/*
-			 * TODO: add this project's own components here as they're built, above the starter
-			 * components below. Buttons usually come first: render every button variant the site
-			 * uses (primary, secondary, icon, ...) in its main states, with dummy content.
-			 * Replace this placeholder group once real components are in.
-			 */}
 			<CollapsibleGroup label="Project Components">
 				<Todo>
 					TODO: Add this project&apos;s components here as they&apos;re built (e.g., animated button
-					variants used across the site). Add each one by hand in app/ui-catalog/Components.tsx.
+					variants used across the site). Add each one by hand in
+					app/ui-catalog/components/Components.tsx.
 				</Todo>
 			</CollapsibleGroup>
 
@@ -98,7 +89,6 @@ const Todo = styled("p", [
 	`),
 ])
 
-/** for components that need the full width to look like they do on a page */
 const FullWidth = styled("div", [
 	f.responsive(css`
 		padding: 40px 0;

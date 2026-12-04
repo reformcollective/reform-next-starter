@@ -69,7 +69,7 @@ Full details in `sanity/schemas/blog/README.md`.
 
 The starter ships internal pages for testing and reference. `app/sitemap.ts` lists every static route under `app/`, so any of these left in place is published in `sitemap.xml` and can be indexed by search engines. Delete them before the site launches.
 
-1. Delete the `app/visual-tests` folder. Then:
+1. Double check that the `app/visual-tests` folder was deleted during Local Setup. If it still exists, delete it. Then:
    - remove the "Go to Visual Tests" link from `app/components/Footer.tsx`
    - remove the `/visual-tests` preloader skip from `app/components/Preloader/index.tsx`
    - remove the `videoTestCase` document type: delete `sanity/schemas/documents/videoTestCase.ts` and `scripts/seed-video-tests.ts`, and remove its references in `sanity.config.ts`
@@ -118,7 +118,7 @@ Or from the command line, with the [GitHub CLI](https://cli.github.com/): `gh pr
 
 To run it again without pushing, remove the label and add it back. To stop it running, remove the label.
 
-When it runs, it builds the site, scans it with [Unlighthouse](https://unlighthouse.dev/), and publishes the report to the `reformcollective/lighthouse` GitHub Pages site, with a link in a PR comment. Publishing needs the `LIGHTHOUSE_PAT` organization secret to hold a valid token. If the "Deploy preview" step fails with "Invalid username or token", that token has expired or been revoked and an org admin needs to replace it.
+When it runs, it builds the site, scans it with [Unlighthouse](https://unlighthouse.dev/), and publishes the report to the `reformcollective/lighthouse` GitHub Pages site, with a link in a PR comment. Publishing needs the `LIGHTHOUSE_PAT` organization secret to hold a valid token.
 
 ---
 

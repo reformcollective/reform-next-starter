@@ -1,27 +1,19 @@
 import { createVar } from "@vanilla-extract/css"
-import { colors, rawColors } from "app/styles/colors.css"
+import { colors, flatColors, rawColors } from "app/styles/colors.css"
 import textStyles from "app/styles/text"
 import { css, f, styled } from "library/styled"
 
 import { catalogLine } from "./catalogStyles"
 import CollapsibleGroup from "./CollapsibleGroup"
 
-/**
- * Colors are grouped by name:
- * - a numbered scale groups by its stem (`light100` … `light700` → "light"), sorted by number
- * - otherwise by the first camelCase word (`surfaceLight`, `surfaceDark` → "surface")
- * Colors that end up alone are collected into "Other".
- */
+/** `light100` → group "light", step 100. `surfaceDark` → group "surface" */
 function parseName(name: string) {
 	const scale = /^(.+?)[-_]?(\d+)$/.exec(name)
 	if (scale?.[1] && scale[2]) return { group: scale[1], step: Number(scale[2]) }
 	return { group: /^[a-z]+/.exec(name)?.[0] ?? name, step: undefined }
 }
 
-/**
- * every top-level color in the exported `colors` object. nested groups
- * (like the blog template's `blog1`) are skipped
- */
+// nested groups like `blog1` are skipped
 const catalogColors = Object.entries(colors).flatMap(([name, variable]) =>
 	typeof variable === "string" ? [{ name, variable, ...parseName(name) }] : [],
 )
@@ -29,7 +21,7 @@ const catalogColors = Object.entries(colors).flatMap(([name, variable]) =>
 type CatalogColor = (typeof catalogColors)[number]
 
 function groupColors() {
-	// leftover colors are keyed by null, so no color name can collide with that group
+	// groups of one are merged under null ("Other"), which no color name can collide with
 	const byGroup = new Map<string | null, CatalogColor[]>()
 	for (const color of catalogColors) {
 		const members = catalogColors.filter((other) => other.group === color.group)
@@ -37,7 +29,6 @@ function groupColors() {
 		byGroup.set(key, [...(byGroup.get(key) ?? []), color])
 	}
 
-	// steps sort numerically, after any unnumbered colors, which keep their defined order
 	return [...byGroup].map(([key, members]) => ({
 		key: key ?? "",
 		label: key ?? "Other",
@@ -46,6 +37,16 @@ function groupColors() {
 }
 
 const isRawColor = (name: string): name is keyof typeof rawColors => Object.hasOwn(rawColors, name)
+
+// matched by variable, so aliases like `primary: flatColors.blue` still show their values
+const rawNameByVariable = new Map<string, string>(
+	Object.entries(flatColors).map(([name, variable]) => [variable, name]),
+)
+
+function getRawValues(variable: string): readonly string[] {
+	const rawName = rawNameByVariable.get(variable)
+	return rawName && isRawColor(rawName) ? rawColors[rawName] : []
+}
 
 const swatchColor = createVar()
 
@@ -56,20 +57,17 @@ export default function Colors() {
 			{groupColors().map((group) => (
 				<CollapsibleGroup key={group.key} label={group.label}>
 					<Grid>
-						{group.members.map(({ name, variable }) => {
-							const values: readonly string[] = isRawColor(name) ? rawColors[name] : []
-							return (
-								<Item key={name}>
-									<Frame>
-										<Swatch swatch={variable} />
-									</Frame>
-									<Name>{name}</Name>
-									{values.map((value) => (
-										<Value key={value}>{value}</Value>
-									))}
-								</Item>
-							)
-						})}
+						{group.members.map(({ name, variable }) => (
+							<Item key={name}>
+								<Frame>
+									<Swatch swatch={variable} />
+								</Frame>
+								<Name>{name}</Name>
+								{getRawValues(variable).map((value) => (
+									<Value key={value}>{value}</Value>
+								))}
+							</Item>
+						))}
 					</Grid>
 				</CollapsibleGroup>
 			))}
@@ -111,7 +109,7 @@ const Item = styled("div", [
 	`),
 ])
 
-/** a checkerboard behind the swatch, so transparent and translucent colors read as such */
+/** checkerboard so transparent colors read as such */
 const Frame = styled("div", [
 	f.responsive(css`
 		height: 140px;
@@ -146,6 +144,7 @@ const Name = styled("p", [
 const Value = styled("p", [
 	f.responsive(css`
 		${textStyles.p2};
+		margin: 0;
 		opacity: 0.6;
 	`),
 ])

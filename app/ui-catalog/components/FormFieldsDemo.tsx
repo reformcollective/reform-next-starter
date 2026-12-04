@@ -18,7 +18,7 @@ import textStyles from "app/styles/text"
 import { css, f, styled } from "library/styled"
 import { useEffect, useRef, type RefObject } from "react"
 
-import { catalogLine } from "../catalogStyles"
+import { catalogLine } from "./catalogStyles"
 import { cityOptions, interestOptions, roleOptions } from "./dummyData"
 import Specimen from "./Specimen"
 
@@ -29,7 +29,6 @@ interface DemoProps {
 	actionsRef?: RefObject<FieldRoot.Actions | null>
 }
 
-/** every form field, each shown as default, disabled, and with an error */
 const fields: { title: string; Demo: (props: DemoProps) => React.ReactNode }[] = [
 	{
 		title: "InputField",
@@ -103,10 +102,7 @@ const fields: { title: string; Demo: (props: DemoProps) => React.ReactNode }[] =
 
 const failValidation = () => "Something is wrong with this field"
 
-/**
- * renders a field whose validation always fails, and runs it once on mount, so the
- * error state shows without anyone typing. it stays in error as the value changes
- */
+/** validation always fails and runs on mount, so the error shows without input */
 function ErrorState({ name, Demo }: { name: string; Demo: (props: DemoProps) => React.ReactNode }) {
 	const actionsRef = useRef<FieldRoot.Actions | null>(null)
 

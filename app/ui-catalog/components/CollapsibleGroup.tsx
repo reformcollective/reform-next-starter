@@ -4,10 +4,7 @@ import { css, f, styled } from "library/styled"
 import { catalogFill } from "./catalogStyles"
 import ChevronSVG from "./chevron.inline.svg"
 
-/**
- * a group header that collapses its content when clicked. built on <details>, so it
- * needs no client JS and keyboard support comes from the browser. starts open.
- */
+/** native <details>, so no client JS is needed */
 export default function CollapsibleGroup({
 	label,
 	children,

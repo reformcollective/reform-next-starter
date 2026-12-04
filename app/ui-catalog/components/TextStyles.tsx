@@ -6,7 +6,7 @@ import CollapsibleGroup from "./CollapsibleGroup"
 
 const specEntries: [string, Spec][] = Object.entries(textStyleSpecs)
 
-/** styles are grouped by key prefix, anything unmatched lands in "Other" */
+// unmatched styles land in "Other"
 const groups = [
 	{ label: "Headings", test: /^h\d/ },
 	{ label: "Body", test: /^p\d/ },
@@ -49,6 +49,7 @@ function getFacts(spec: Spec) {
 		["Line Height", `${spec.lineHeightPercent ?? 100}%`],
 		["Letter Spacing", `${letterSpacingPercent}% (${round(spec.letterSpacingPx)}px)`],
 	]
+	if (spec.fontStyle && spec.fontStyle !== "normal") facts.push(["Style", spec.fontStyle])
 	if (spec.textTransform && spec.textTransform !== "none")
 		facts.push(["Transform", spec.textTransform])
 

@@ -51,8 +51,6 @@ Skip the review for small, well-understood changes and for pure copy or content 
 
 The Lighthouse workflow (`.github/workflows/call-lighthouse.yml`) runs only on pull requests that have the `lighthouse` label, not on every PR. A "Skipped" Lighthouse check on an unlabeled PR is expected, not a failure. To run it, the `lighthouse` label (exact, lowercase) is added to the PR in GitHub's sidebar, or with `gh pr edit <PR number> --add-label lighthouse`. Full steps are in "Lighthouse Checks" in `README.md`.
 
-Labeling a PR is outward-facing, so only add the label when the user asks. If a run fails in the "Deploy preview" step with "Invalid username or token", the `LIGHTHOUSE_PAT` organization secret holds an expired or revoked token. That is an org admin fix, not a code change.
-
 <!-- BEGIN:nextjs-agent-rules -->
 
 # Next.js: ALWAYS read docs before coding

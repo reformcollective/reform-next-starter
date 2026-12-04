@@ -16,7 +16,7 @@ export const rawColors = {
 	surfaceLight: ["#FDF6EE"],
 	surfaceDark: ["#141414"],
 
-	/** example neutral scales, lightest to darkest. replace with the project's own */
+	/** example scales, replace with the project's own */
 	light100: ["#FAFAF9"],
 	light200: ["#F0F0EE"],
 	light300: ["#E2E2DF"],
@@ -152,7 +152,7 @@ globalStyle(":root", {
 	),
 })
 
-const flatColors = Object.fromEntries(
+export const flatColors = Object.fromEntries(
 	variables.map(({ key, variable }) => [key, variable]),
 ) as Record<keyof typeof rawColors, `var(--${string})`>
 
@@ -164,6 +164,7 @@ function mapToVars<T extends Record<string, keyof typeof rawColors>>(
 	}
 }
 
+/** every top-level color here is listed in the UI catalog */
 export const colors = {
 	white: flatColors.white,
 	red: flatColors.red,
