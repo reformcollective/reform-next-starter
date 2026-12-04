@@ -101,6 +101,25 @@ Built with Next. Install dependencies with `pnpm i` and run with `pnpm dev`
 
    I've configured my default logger to be `WIREIT_LOGGER=metrics`
 
+## Lighthouse Checks
+
+The Lighthouse check (`.github/workflows/call-lighthouse.yml`) does **not** run on every pull request. It runs **only on pull requests that have the `lighthouse` label**. Without the label, the check shows as "Skipped", which is expected.
+
+The label must be named exactly `lighthouse` (lowercase). The PR title and branch name don't matter, only the label.
+
+To run Lighthouse on a pull request:
+
+1. Open the pull request on GitHub.
+2. In the right sidebar, click **Labels** (the gear icon).
+3. Type `lighthouse` and select it. If the label doesn't exist in this repository yet, choose the option to create it.
+4. Adding the label starts the check right away. While the label stays on the PR, the check runs again on every new push.
+
+Or from the command line, with the [GitHub CLI](https://cli.github.com/): `gh pr edit <PR number> --add-label lighthouse`
+
+To run it again without pushing, remove the label and add it back. To stop it running, remove the label.
+
+When it runs, it builds the site, scans it with [Unlighthouse](https://unlighthouse.dev/), and publishes the report to the `reformcollective/lighthouse` GitHub Pages site, with a link in a PR comment. Publishing needs the `LIGHTHOUSE_PAT` organization secret to hold a valid token. If the "Deploy preview" step fails with "Invalid username or token", that token has expired or been revoked and an org admin needs to replace it.
+
 ---
 
 See [CONVENTIONS.md](CONVENTIONS.md) for code and project structure conventions.
