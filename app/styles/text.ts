@@ -91,34 +91,31 @@ const sampleMetrics = {
 	unitsPerEm: 1000,
 }
 
-const textStyles = {
-	/**
-	 * if you need to add one-off styles, do that here!
-	 */
-	custom: {},
-	// don't wrap these in an f.responsive or f.unresponsive call!
-	// that should happen at the component level
-	h1: createStyle({
+export type TextStyleSpec = Parameters<typeof createStyle>[0]
+
+/** add text styles here. `textStyles` is generated from these. */
+export const textStyleSpecs = {
+	h1: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 50,
 		lineHeightPercent: 120,
 		letterSpacingPx: 0,
-	}),
-	h2: createStyle({
+	},
+	h2: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 40,
 		lineHeightPercent: 120,
 		letterSpacingPx: 0,
-	}),
-	h3: createStyle({
+	},
+	h3: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 30,
 		lineHeightPercent: 120,
 		letterSpacingPx: 0,
-	}),
+	},
 
 	// ---------------------------------------------------------------------------
 	// Blog Template 1 Text Styles
@@ -128,222 +125,239 @@ const textStyles = {
 	// ---------------------------------------------------------------------------
 
 	// Headings Serif (placeholder: geist — replace with project serif font)
-	h1Serif: createStyle({
+	h1Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 154,
 		fontWeight: 400,
 		lineHeightPercent: 100,
 		letterSpacingPx: -7.7,
-	}),
-	h2Serif: createStyle({
+	},
+	h2Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 84,
 		fontWeight: 400,
 		lineHeightPercent: 100,
 		letterSpacingPx: -4.2,
-	}),
-	h3Serif: createStyle({
+	},
+	h3Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 70,
 		fontWeight: 400,
 		lineHeightPercent: 100,
 		letterSpacingPx: -3.5,
-	}),
-	h4Serif: createStyle({
+	},
+	h4Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 50,
 		fontWeight: 400,
 		lineHeightPercent: 100,
 		letterSpacingPx: -2.5,
-	}),
-	h5Serif: createStyle({
+	},
+	h5Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 40,
 		fontWeight: 400,
 		lineHeightPercent: 100,
 		letterSpacingPx: -2,
-	}),
-	h6Serif: createStyle({
+	},
+	h6Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 26,
 		fontWeight: 400,
 		lineHeightPercent: 120,
 		letterSpacingPx: -0.52,
-	}),
-	h7Serif: createStyle({
+	},
+	h7Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 21,
 		fontWeight: 400,
 		lineHeightPercent: 120,
 		letterSpacingPx: 0,
-	}),
-	h8Serif: createStyle({
+	},
+	h8Serif: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 15,
 		fontWeight: 400,
 		lineHeightPercent: 120,
 		letterSpacingPx: 0,
-	}),
+	},
 
 	// Headings Sans (placeholder: geist — replace with project sans font)
-	h1Sans: createStyle({
+	h1Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 154,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -7.7,
-	}),
-	h2Sans: createStyle({
+	},
+	h2Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 98,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -4.9,
-	}),
-	h3Sans: createStyle({
+	},
+	h3Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 80,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -4,
-	}),
-	h4Sans: createStyle({
+	},
+	h4Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 70,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -3.5,
-	}),
-	h5Sans: createStyle({
+	},
+	h5Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 50,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -2.5,
-	}),
-	h6Sans: createStyle({
+	},
+	h6Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 40,
 		fontWeight: 600,
 		lineHeightPercent: 100,
 		letterSpacingPx: -2,
-	}),
-	h7Sans: createStyle({
+	},
+	h7Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 40,
 		fontWeight: 400,
 		lineHeightPercent: 120,
 		letterSpacingPx: -0.4,
-	}),
-	h8Sans: createStyle({
+	},
+	h8Sans: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 32,
 		fontWeight: 600,
 		lineHeightPercent: 120,
 		letterSpacingPx: -1.6,
-	}),
+	},
 
 	// Paragraphs
-	p1: createStyle({
+	p1: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 18,
 		fontWeight: 500,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.18,
-	}),
-	p2: createStyle({
+	},
+	p2: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 14,
 		fontWeight: 500,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.14,
-	}),
-	p3: createStyle({
+	},
+	p3: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 12,
 		fontWeight: 500,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.12,
-	}),
-	p4: createStyle({
+	},
+	p4: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 11,
 		fontWeight: 500,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.11,
-	}),
-	p5: createStyle({
+	},
+	p5: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 10,
 		fontWeight: 400,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.11,
-	}),
+	},
 
 	// Kicker Text
-	kicker1: createStyle({
+	kicker1: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 18,
 		fontWeight: 600,
 		lineHeightPercent: 120,
 		letterSpacingPx: -0.9,
-	}),
-	kicker2: createStyle({
+	},
+	kicker2: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 13,
 		fontWeight: 600,
 		lineHeightPercent: 120,
 		letterSpacingPx: -0.65,
-	}),
+	},
 
 	// Links
-	link1: createStyle({
+	link1: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 14,
 		fontWeight: 600,
 		lineHeightPercent: 130,
 		letterSpacingPx: -0.14,
-	}),
-	link2: createStyle({
+	},
+	link2: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 13,
 		fontWeight: 600,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.13,
-	}),
-	link3: createStyle({
+	},
+	link3: {
 		fontFamily: geist,
 		fontMetrics: sampleMetrics,
 		fontSizePx: 11,
 		fontWeight: 600,
 		lineHeightPercent: 150,
 		letterSpacingPx: -0.11,
-	}),
+	},
+} satisfies Record<string, TextStyleSpec>
+
+function createStyles<T extends Record<string, TextStyleSpec>>(specs: T) {
+	// Object.fromEntries drops the key names from the type, so they are restored here
+	return Object.fromEntries(
+		Object.entries(specs).map(([name, spec]) => [name, createStyle(spec)]),
+	) as Record<keyof T, string>
+}
+
+const textStyles = {
+	/**
+	 * if you need to add one-off styles, do that here!
+	 */
+	custom: {},
+	// don't wrap these in an f.responsive or f.unresponsive call!
+	// that should happen at the component level
+	...createStyles(textStyleSpecs),
 }
 
 // ---------------------------------------------------------------------------

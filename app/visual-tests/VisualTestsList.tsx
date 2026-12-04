@@ -9,7 +9,16 @@ export function VisualTestsList({ tests }: { tests: string[] }) {
 	return (
 		<Wrapper>
 			<PageCommitSignal />
-			<h1>Visual tests</h1>
+			<Intro>
+				<BackLink href="/">← Back to home</BackLink>
+				<Title>Visual Tests</Title>
+				<Description>
+					Test pages for the more complex behavior in the starter and library, like animation
+					techniques, scroll and pin effects, video playback, and page transitions. Use them to
+					check that these still work after a change. For colors and text styles, see the UI
+					Catalog.
+				</Description>
+			</Intro>
 			<List>
 				{tests.map((route) => (
 					<Item key={route}>
@@ -26,8 +35,40 @@ const Wrapper = styled("div", [
 		grid-column: main;
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-		padding: calc(var(--site-header-height, 100px) + 48px) 0 48px;
+		gap: 48px;
+		padding: calc(var(--site-header-height, 0px) + 60px) 0 48px;
+	`),
+])
+
+/** matches the UI catalog's intro (app/ui-catalog/page.tsx) */
+const Intro = styled("header", [
+	f.responsive(css`
+		display: grid;
+		gap: 16px;
+		max-width: 640px;
+	`),
+])
+
+const BackLink = styled(UniversalLink, [
+	f.responsive(css`
+		${textStyles.p1};
+		justify-self: start;
+		margin-bottom: 24px;
+	`),
+])
+
+const Title = styled("h1", [
+	f.responsive(css`
+		${textStyles.h1};
+		margin: 0;
+	`),
+])
+
+const Description = styled("p", [
+	f.responsive(css`
+		${textStyles.p1};
+		margin: 0;
+		opacity: 0.7;
 	`),
 ])
 

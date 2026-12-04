@@ -7,9 +7,16 @@ on:
       - reopened
       - synchronize
       - closed
+      # adding the label to an open PR starts a run
+      - labeled
 
 jobs:
   library:
+    # runs only on PRs labeled "lighthouse" (see "Lighthouse Checks" in README.md)
+    # other labels are ignored, so adding one doesn't cancel a run in progress
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'lighthouse') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'lighthouse')
     # this hash is updated automatically, so if you're resolving a merge conflict, either hash is fine
     uses: reformcollective/library/.github/workflows/lighthouse.yml@f2dfe99f1bf2a22d5e62e84e8dffd434af540197
     secrets:

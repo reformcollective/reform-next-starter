@@ -6,9 +6,10 @@ import type { Form } from "@base-ui/react/form"
 import { Field } from "@base-ui/react/field"
 import { Fieldset } from "@base-ui/react/fieldset"
 import { Slider } from "@base-ui/react/slider"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { type RefObject } from "react"
+
+import { disabledField, focusRing, formColors, formSizes, formText } from "../formTheme"
 
 interface SliderFieldCommonProps {
 	/** Identifies the field when a form is submitted. */
@@ -127,7 +128,7 @@ export function SliderField(props: SliderFieldProps) {
 				</Slider.Control>
 			</Fieldset.Root>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -139,7 +140,8 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 		width: 100%;
 	`),
 ])
@@ -164,13 +166,15 @@ const SliderHeader = styled("div", [
 
 const Legend = styled("legend", [
 	f.responsive(css`
-		color: ${colors.black};
+		${formText.body};
+		color: ${formColors.text};
 	`),
 ])
 
 const ValueText = styled("span", [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
 	`),
 ])
 
@@ -188,7 +192,7 @@ const Track = styled("div", [
 		width: 100%;
 		height: 4px;
 		border-radius: 2px;
-		background: #e5e7eb;
+		background: ${formColors.surfaceActive};
 	`),
 ])
 
@@ -197,30 +201,37 @@ const Indicator = styled("div", [
 		position: absolute;
 		height: 100%;
 		border-radius: 2px;
-		background: ${colors.blue};
+		background: ${formColors.accent};
 	`),
 ])
 
 const Thumb = styled(Slider.Thumb, [
 	f.responsive(css`
 		position: absolute;
-		width: 18px;
-		height: 18px;
+		width: ${formSizes.controlSize};
+		height: ${formSizes.controlSize};
 		border-radius: 50%;
-		background: white;
-		border: 2px solid ${colors.blue};
+		background: ${formColors.background};
+		border: 2px solid ${formColors.accent};
 		cursor: pointer;
 		transform: translateX(-50%);
 
 		&:has(:focus-visible) {
-			outline: 2px solid ${colors.blue};
-			outline-offset: 1px;
+			${focusRing}
 		}
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])

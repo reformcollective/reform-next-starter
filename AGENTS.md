@@ -47,6 +47,10 @@ For non-trivial changes, once lint passes, run one independent review before rep
 
 Skip the review for small, well-understood changes and for pure copy or content edits.
 
+### Lighthouse CI
+
+The Lighthouse workflow (`.github/workflows/call-lighthouse.yml`) runs only on pull requests that have the `lighthouse` label, not on every PR. A "Skipped" Lighthouse check on an unlabeled PR is expected, not a failure. To run it, the `lighthouse` label (exact, lowercase) is added to the PR in GitHub's sidebar, or with `gh pr edit <PR number> --add-label lighthouse`. Full steps are in "Lighthouse Checks" in `README.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # Next.js: ALWAYS read docs before coding

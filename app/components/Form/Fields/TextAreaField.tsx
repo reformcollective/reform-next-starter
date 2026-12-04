@@ -4,9 +4,17 @@ import type { FieldRoot } from "@base-ui/react/field"
 import type { Form } from "@base-ui/react/form"
 
 import { Field } from "@base-ui/react/field"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { useState, type RefObject } from "react"
+
+import {
+	disabledField,
+	focusRingInset,
+	formColors,
+	formSizes,
+	formText,
+	inputBox,
+} from "../formTheme"
 
 interface TextAreaFieldProps {
 	/** Identifies the field when a form is submitted. */
@@ -105,7 +113,7 @@ export function TextAreaField({
 				</Field.Validity>
 			</TextAreaWrapper>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -117,19 +125,29 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
 const Label = styled(Field.Label, [
 	f.responsive(css`
-		color: ${colors.black};
+		${formText.body};
+		color: ${formColors.text};
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
 
@@ -142,29 +160,15 @@ const TextAreaWrapper = styled("div", [
 
 const Control = styled("textarea", [
 	f.responsive(css`
-		box-sizing: border-box;
-		padding: 12px;
-		margin: 0;
-		border: 1px solid #e5e7eb;
-		width: 100%;
-		border-radius: 8px;
-		font-family: inherit;
-		background-color: transparent;
-		color: ${colors.black};
+		${inputBox}
+		${formText.body};
+		height: auto;
+		padding-block: 12px;
 		max-width: 100%;
 		overflow-wrap: anywhere;
 
-		&::placeholder {
-			color: #9ca3af;
-		}
-
 		&:focus {
-			outline: 2px solid ${colors.blue};
-			outline-offset: -1px;
-		}
-
-		[data-invalid] & {
-			border-color: ${colors.red};
+			${focusRingInset}
 		}
 	`),
 ])
@@ -177,19 +181,19 @@ const IconSlot = styled("span", [
 		display: flex;
 		align-items: center;
 		pointer-events: none;
-		font-size: 14px;
-		line-height: 1;
 	`),
 ])
 
 const ValidIcon = styled("span", [
 	f.responsive(css`
-		color: #15803d;
+		${formText.small};
+		color: ${formColors.success};
 	`),
 ])
 
 const ErrorIcon = styled("span", [
 	f.responsive(css`
-		color: ${colors.red};
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])

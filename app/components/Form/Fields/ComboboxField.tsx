@@ -5,9 +5,19 @@ import type { Form } from "@base-ui/react/form"
 
 import { Combobox } from "@base-ui/react/combobox"
 import { Field } from "@base-ui/react/field"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { useRef, useState, type RefObject } from "react"
+
+import {
+	disabledField,
+	focusRingInset,
+	formColors,
+	formMotion,
+	formSizes,
+	formText,
+	inputBox,
+	popupShadow,
+} from "../formTheme"
 
 interface ComboboxFieldCommonProps {
 	/** Identifies the field when a form is submitted. */
@@ -125,15 +135,17 @@ export function ComboboxField(props: ComboboxFieldProps) {
 						<Chips>
 							{currentMultiValue.map((item) => (
 								<Chip key={item}>
-									{item}
-									<ChipRemove aria-label={`Remove ${item}`}>×</ChipRemove>
+									<ChipText>{item}</ChipText>
+									<ChipRemove aria-label={`Remove ${item}`}>
+										<Glyph>×</Glyph>
+									</ChipRemove>
 								</Chip>
 							))}
 						</Chips>
 						<MultiInput placeholder={currentMultiValue.length === 0 ? (placeholder ?? "") : ""} />
 					</MultiInputRow>
 					<Combobox.Portal>
-						<Combobox.Positioner sideOffset={0} anchor={rowRef}>
+						<Combobox.Positioner sideOffset={8} anchor={rowRef}>
 							<Popup>
 								<Empty>No results</Empty>
 								<List>
@@ -163,7 +175,7 @@ export function ComboboxField(props: ComboboxFieldProps) {
 						</ComboboxTrigger>
 					</InputRow>
 					<Combobox.Portal>
-						<Combobox.Positioner sideOffset={4} anchor={rowRef}>
+						<Combobox.Positioner sideOffset={8} anchor={rowRef}>
 							<Popup>
 								<Empty>No results</Empty>
 								<List>
@@ -184,11 +196,13 @@ export function ComboboxField(props: ComboboxFieldProps) {
 			{props.multiple ? (
 				<Field.Validity>
 					{({ validity, error }) =>
-						validity.customError ? <Field.Error>{error}</Field.Error> : null
+						validity.customError ? (
+							<Field.Error render={<ErrorMessage />}>{error}</Field.Error>
+						) : null
 					}
 				</Field.Validity>
 			) : (
-				<Field.Error />
+				<Field.Error render={<ErrorMessage />} />
 			)}
 		</StyledFieldRoot>
 	)
@@ -201,19 +215,29 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
 const Label = styled("div", [
 	f.responsive(css`
-		color: ${colors.black};
+		${formText.body};
+		color: ${formColors.text};
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
 
@@ -221,20 +245,13 @@ const Description = styled(Field.Description, [
 
 const InputRow = styled("div", [
 	f.responsive(css`
+		${inputBox}
 		display: flex;
-		align-items: center;
-		border: 1px solid #e5e7eb;
-		border-radius: 8px;
-		width: 100%;
+		padding: 0;
 		overflow: hidden;
 
 		&:focus-within {
-			outline: 2px solid ${colors.blue};
-			outline-offset: -1px;
-		}
-
-		[data-invalid] & {
-			border-color: ${colors.red};
+			${focusRingInset}
 		}
 	`),
 ])
@@ -243,23 +260,17 @@ const InputRow = styled("div", [
 
 const MultiInputRow = styled("div", [
 	f.responsive(css`
+		${inputBox}
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 2px;
-		border: 1px solid #e5e7eb;
-		border-radius: 6px;
-		width: 100%;
+		height: auto;
+		min-height: ${formSizes.height};
 		padding: 4px 6px;
-		box-sizing: border-box;
 
 		&:focus-within {
-			outline: 2px solid ${colors.blue};
-			outline-offset: -1px;
-		}
-
-		[data-invalid] & {
-			border-color: ${colors.red};
+			${focusRingInset}
 		}
 	`),
 ])
@@ -274,24 +285,23 @@ const Chip = styled(Combobox.Chip, [
 	f.responsive(css`
 		display: flex;
 		align-items: center;
-		background-color: #e5e7eb;
-		color: ${colors.black};
-		border-radius: 6px;
+		background-color: ${formColors.surfaceActive};
+		color: ${formColors.text};
+		border-radius: ${formSizes.radiusSmall};
 		padding: 3px 3px 3px 8px;
 		gap: 4px;
 		outline: 0;
 		cursor: default;
-		font-size: 14px;
 
 		&:focus-within {
-			background-color: ${colors.blue};
-			color: white;
+			background-color: ${formColors.accent};
+			color: ${formColors.textOnAccent};
 		}
 
 		@media (hover: hover) {
 			&[data-highlighted] {
-				background-color: ${colors.blue};
-				color: white;
+				background-color: ${formColors.accent};
+				color: ${formColors.textOnAccent};
 			}
 		}
 	`),
@@ -303,19 +313,30 @@ const ChipRemove = styled(Combobox.ChipRemove, [
 		align-items: center;
 		justify-content: center;
 		border: none;
-		border-radius: 4px;
+		border-radius: ${formSizes.radiusSmall};
 		background: transparent;
 		cursor: pointer;
 		color: inherit;
-		font-size: 14px;
-		line-height: 1;
 		padding: 4px;
 
 		@media (hover: hover) {
 			&:hover {
-				background: #d1d5db;
+				background: ${formColors.surfaceHover};
 			}
 		}
+	`),
+])
+
+/** chips and their remove buttons are flex containers, so text styles go on these spans */
+const ChipText = styled("span", [
+	f.responsive(css`
+		${formText.small};
+	`),
+])
+
+const Glyph = styled("span", [
+	f.responsive(css`
+		${formText.small};
 	`),
 ])
 
@@ -323,35 +344,36 @@ const ChipRemove = styled(Combobox.ChipRemove, [
 
 const ComboboxInput = styled(Combobox.Input, [
 	f.responsive(css`
+		${formText.body};
 		flex: 1;
+		align-self: stretch;
 		box-sizing: border-box;
-		padding: 0 16px;
-		height: 48px;
+		padding: 0 ${formSizes.paddingInline};
 		border: none;
 		outline: none;
-		font-family: inherit;
 		background: transparent;
-		color: ${colors.black};
+		color: ${formColors.text};
 
 		&::placeholder {
-			color: #9ca3af;
+			color: ${formColors.placeholder};
 		}
 	`),
 ])
 
 const MultiInput = styled(Combobox.Input, [
 	f.responsive(css`
+		${formText.body};
 		flex: 1;
 		min-width: 48px;
 		height: 32px;
 		border: none;
 		outline: none;
 		background: transparent;
-		color: ${colors.black};
+		color: ${formColors.text};
 		padding-left: 6px;
 
 		&::placeholder {
-			color: #9ca3af;
+			color: ${formColors.placeholder};
 		}
 	`),
 ])
@@ -362,7 +384,7 @@ const ComboboxTrigger = styled(Combobox.Trigger, [
 		align-items: center;
 		justify-content: center;
 		width: 40px;
-		height: 48px;
+		align-self: stretch;
 		border: none;
 		background: transparent;
 		cursor: pointer;
@@ -372,8 +394,8 @@ const ComboboxTrigger = styled(Combobox.Trigger, [
 
 const Chevron = styled("span", [
 	f.responsive(css`
-		font-size: 18px;
-		color: #6b7280;
+		${formText.body};
+		color: ${formColors.textMuted};
 	`),
 ])
 
@@ -381,18 +403,16 @@ const Chevron = styled("span", [
 
 const Popup = styled(Combobox.Popup, [
 	f.responsive(css`
-		background: white;
-		border-radius: 6px;
-		outline: 1px solid #e5e7eb;
-		box-shadow:
-			0 10px 15px -3px rgb(0 0 0 / 10%),
-			0 4px 6px -4px rgb(0 0 0 / 10%);
-		color: ${colors.black};
+		background: ${formColors.background};
+		border-radius: ${formSizes.radius};
+		border: 1px solid ${formColors.border};
+		box-shadow: ${popupShadow};
+		color: ${formColors.text};
 		width: var(--anchor-width);
 		max-width: var(--available-width);
 		transition:
-			opacity 100ms,
-			transform 100ms;
+			opacity ${formMotion.duration} ${formMotion.ease},
+			transform ${formMotion.duration} ${formMotion.ease};
 		transform-origin: var(--transform-origin);
 
 		&[data-starting-style],
@@ -422,8 +442,8 @@ const List = styled(Combobox.List, [
 const Empty = styled(Combobox.Empty, [
 	f.responsive(css`
 		&:not(:empty) {
-			color: #9ca3af;
-			line-height: 1rem;
+			${formText.small};
+			color: ${formColors.placeholder};
 			padding: 1rem;
 		}
 	`),
@@ -440,13 +460,13 @@ const Item = styled(Combobox.Item, [
 		padding-left: 16px;
 		padding-right: 32px;
 		cursor: default;
-		color: ${colors.black};
+		color: ${formColors.text};
 		outline: none;
 
 		&[data-highlighted] {
 			z-index: 0;
 			position: relative;
-			color: white;
+			color: ${formColors.textOnAccent};
 		}
 
 		&[data-highlighted]::before {
@@ -455,23 +475,22 @@ const Item = styled(Combobox.Item, [
 			position: absolute;
 			inset-block: 0;
 			inset-inline: 8px;
-			border-radius: 4px;
-			background-color: ${colors.black};
+			border-radius: ${formSizes.radiusSmall};
+			background-color: ${formColors.text};
 		}
 	`),
 ])
 
 const ItemIndicator = styled("span", [
 	f.responsive(css`
+		${formText.icon};
 		grid-column-start: 1;
-		display: flex;
-		align-items: center;
-		font-size: 12px;
 	`),
 ])
 
 const ItemText = styled("span", [
 	f.responsive(css`
+		${formText.body};
 		grid-column-start: 2;
 	`),
 ])

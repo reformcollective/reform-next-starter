@@ -6,8 +6,18 @@ import type { RefObject } from "react"
 
 import { Field } from "@base-ui/react/field"
 import { Select } from "@base-ui/react/select"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
+
+import {
+	disabledField,
+	focusRingInset,
+	formColors,
+	formMotion,
+	formSizes,
+	formText,
+	inputBox,
+	popupShadow,
+} from "../formTheme"
 
 interface Option {
 	value: string | null
@@ -34,7 +44,7 @@ interface SelectFieldProps {
 	/** The default selected value (uncontrolled). */
 	defaultValue?: string
 	/**
-	 * When `true` (default), the popup overlaps the trigger so the selected item’s text
+	 * When `true`, the popup overlaps the trigger so the selected item’s text
 	 * aligns with the trigger’s value text. `data-side` will be `"none"` on the Popup
 	 * and Positioner when this mode is active.
 	 *
@@ -46,8 +56,8 @@ interface SelectFieldProps {
 	 *
 	 * `side` and `align` props are ignored while this mode is active, but apply normally in fallback mode.
 	 *
-	 * Set to `false` to prevent the popup from overlapping the trigger.
-	 * @default true
+	 * Off by default, so the popup opens below the trigger at its width, like ComboboxField.
+	 * @default false
 	 */
 	alignItemWithTrigger?: boolean
 	/** Callback when the selected value changes. */
@@ -81,7 +91,7 @@ export function SelectField({
 	items,
 	value,
 	defaultValue,
-	alignItemWithTrigger,
+	alignItemWithTrigger = false,
 	onValueChange,
 	validate,
 	validationMode,
@@ -109,7 +119,7 @@ export function SelectField({
 				onValueChange={onValueChange}
 			>
 				<Trigger>
-					<Select.Value placeholder={placeholder} />
+					<Value placeholder={placeholder} />
 					<Select.Icon>
 						<ChevronUpDownIcon />
 					</Select.Icon>
@@ -130,7 +140,7 @@ export function SelectField({
 				</Select.Portal>
 			</Select.Root>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -142,78 +152,79 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
 const Label = styled("div", [
 	f.responsive(css`
-		color: ${colors.black};
+		${formText.body};
+		color: ${formColors.text};
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
 
 const Trigger = styled(Select.Trigger, [
 	f.responsive(css`
-		box-sizing: border-box;
+		${inputBox}
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 16px;
-		margin: 0;
-		border: 1px solid #e5e7eb;
-		width: 100%;
-		height: 48px;
-		border-radius: 8px;
-		font-family: inherit;
-		background-color: transparent;
-		color: ${colors.black};
 		cursor: pointer;
 
 		@media (hover: hover) {
 			&:hover {
-				background-color: #f3f4f6;
+				background-color: ${formColors.surfaceHover};
 			}
 		}
 
 		&[data-popup-open] {
-			background-color: #f3f4f6;
+			background-color: ${formColors.surfaceHover};
 		}
 
 		&:focus-visible {
-			outline: 2px solid ${colors.blue};
-			outline-offset: -1px;
-		}
-
-		&[data-invalid] {
-			border-color: ${colors.red};
+			${focusRingInset}
 		}
 
 		&[data-placeholder] {
-			color: #9ca3af;
+			color: ${formColors.placeholder};
 		}
+	`),
+])
+
+/** the trigger is a flex container, so the text style goes on the value instead */
+const Value = styled(Select.Value, [
+	f.responsive(css`
+		${formText.body};
 	`),
 ])
 
 const Popup = styled(Select.Popup, [
 	f.responsive(css`
-		background: white;
-		border: 1px solid #e5e7eb;
-		border-radius: 8px;
+		background: ${formColors.background};
+		border: 1px solid ${formColors.border};
+		border-radius: ${formSizes.radius};
 		padding: 4px;
-		box-shadow:
-			0 10px 15px -3px rgb(0 0 0 / 10%),
-			0 4px 6px -4px rgb(0 0 0 / 10%);
+		box-shadow: ${popupShadow};
 		width: var(--anchor-width);
 		transform-origin: var(--transform-origin);
 		transition:
-			transform 150ms,
-			opacity 150ms;
+			transform ${formMotion.duration} ${formMotion.ease},
+			opacity ${formMotion.duration} ${formMotion.ease};
 
 		&[data-starting-style],
 		&[data-ending-style] {
@@ -251,13 +262,13 @@ const Item = styled(Select.Item, [
 		align-items: center;
 		padding: 8px 10px;
 		cursor: default;
-		color: ${colors.black};
+		color: ${formColors.text};
 		outline: none;
 
 		&[data-highlighted] {
 			z-index: 0;
 			position: relative;
-			color: white;
+			color: ${formColors.textOnAccent};
 		}
 
 		&[data-highlighted]::before {
@@ -266,23 +277,22 @@ const Item = styled(Select.Item, [
 			position: absolute;
 			inset-block: 0;
 			inset-inline: 4px;
-			border-radius: 4px;
-			background-color: ${colors.black};
+			border-radius: ${formSizes.radiusSmall};
+			background-color: ${formColors.text};
 		}
 	`),
 ])
 
 const ItemIndicator = styled("span", [
 	f.responsive(css`
+		${formText.icon};
 		grid-column-start: 1;
-		display: flex;
-		align-items: center;
-		font-size: 12px;
 	`),
 ])
 
 const ItemText = styled("span", [
 	f.responsive(css`
+		${formText.body};
 		grid-column-start: 2;
 	`),
 ])

@@ -65,6 +65,27 @@ Full details in `sanity/schemas/blog/README.md`.
 1. Recapture the section preview images in `sanity/schemas/sections/preview/` once the design is in — they are what an editor picks from in the insert menu
 1. If the project has no blog, delete `app/sections/blog`, `app/sections/Blog*.tsx`, `sanity/schemas/blog`, and the two blog sections and their projections
 
+## Pre-launch Cleanup
+
+The starter ships internal pages for testing and reference. `app/sitemap.ts` lists every static route under `app/`, so any of these left in place is published in `sitemap.xml` and can be indexed by search engines. Delete them before the site launches.
+
+1. Double check that the `app/visual-tests` folder was deleted during Local Setup. If it still exists, delete it. Then:
+   - remove the "Go to Visual Tests" link from `app/components/Footer.tsx`
+   - remove the `/visual-tests` preloader skip from `app/components/Preloader/index.tsx`
+   - remove the `videoTestCase` document type: delete `sanity/schemas/documents/videoTestCase.ts` and `scripts/seed-video-tests.ts`, and remove its references in `sanity.config.ts`
+2. Delete the `app/ui-catalog` folder, and remove the "Go to UI Catalog" link from `app/components/Footer.tsx`
+3. Delete the `app/sample-form` folder (`/sample-form`)
+4. Delete the `app/action-test` folder (`/action-test`)
+5. Run `pnpm lint` and fix anything that referenced the deleted files
+6. Check `/sitemap.xml` on the production build: it should list only real site pages
+
+## Launch
+
+The site URL (used for canonical tags, `sitemap.xml` and Open Graph URLs) is read from Vercel's production domain at build time, in `library/siteURL`. Until a build runs after the custom domain is live, it stays set to the `.vercel.app` URL.
+
+1. Once the custom domain is added in Vercel and set as the production domain, open the latest production deployment and choose **Redeploy**, with **Use existing Build Cache** unchecked
+2. On the live site, check that the canonical tag in the page source, `/sitemap.xml` and `/robots.txt` all use the custom domain, not `.vercel.app`
+
 <!-- Repository Cover -->
 <!-- you can get a nice image by modifying the figma cover, or using the opengraph image -->
 <img src="./app/opengraph-image.jpg" alt="Project Name Website Repository" width="100%" style="border-radius: 50px">
@@ -86,6 +107,25 @@ Built with Next. Install dependencies with `pnpm i` and run with `pnpm dev`
    Wireit by default will run tasks in parallel where possible. It suppresses logs when doing so, unless there's an error. If you want to see verbose logging output, you can set an environment variable to configure the behavior. You can also disable parallel runs entirely in a similar fashion. See their readme for more details: https://github.com/google/wireit#environment-variables
 
    I've configured my default logger to be `WIREIT_LOGGER=metrics`
+
+## Lighthouse Checks
+
+The Lighthouse check (`.github/workflows/call-lighthouse.yml`) does **not** run on every pull request. It runs **only on pull requests that have the `lighthouse` label**. Without the label, the check shows as "Skipped", which is expected.
+
+The label must be named exactly `lighthouse` (lowercase). The PR title and branch name don't matter, only the label.
+
+To run Lighthouse on a pull request:
+
+1. Open the pull request on GitHub.
+2. In the right sidebar, click **Labels** (the gear icon).
+3. Type `lighthouse` and select it. If the label doesn't exist in this repository yet, choose the option to create it.
+4. Adding the label starts the check right away. While the label stays on the PR, the check runs again on every new push.
+
+Or from the command line, with the [GitHub CLI](https://cli.github.com/): `gh pr edit <PR number> --add-label lighthouse`
+
+To run it again without pushing, remove the label and add it back. To stop it running, remove the label.
+
+When it runs, it builds the site, scans it with [Unlighthouse](https://unlighthouse.dev/), and publishes the report to the `reformcollective/lighthouse` GitHub Pages site, with a link in a PR comment. Publishing needs the `LIGHTHOUSE_PAT` organization secret to hold a valid token.
 
 ---
 
