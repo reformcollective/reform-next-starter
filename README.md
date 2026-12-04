@@ -79,6 +79,13 @@ The starter ships internal pages for testing and reference. `app/sitemap.ts` lis
 5. Run `pnpm lint` and fix anything that referenced the deleted files
 6. Check `/sitemap.xml` on the production build: it should list only real site pages
 
+## Launch
+
+The site URL (used for canonical tags, `sitemap.xml` and Open Graph URLs) is read from Vercel's production domain at build time, in `library/siteURL`. Until a build runs after the custom domain is live, it stays set to the `.vercel.app` URL.
+
+1. Once the custom domain is added in Vercel and set as the production domain, open the latest production deployment and choose **Redeploy**, with **Use existing Build Cache** unchecked
+2. On the live site, check that the canonical tag in the page source, `/sitemap.xml` and `/robots.txt` all use the custom domain, not `.vercel.app`
+
 <!-- Repository Cover -->
 <!-- you can get a nice image by modifying the figma cover, or using the opengraph image -->
 <img src="./app/opengraph-image.jpg" alt="Project Name Website Repository" width="100%" style="border-radius: 50px">
