@@ -106,7 +106,7 @@ const Grid = styled("div", [
 const Item = styled("div", [
 	f.responsive(css`
 		display: grid;
-		gap: 6px;
+		gap: 8px;
 		align-content: start;
 	`),
 ])
@@ -117,7 +117,6 @@ const Frame = styled("div", [
 		height: 140px;
 		margin-bottom: 10px;
 		border-radius: 4px;
-		overflow: hidden;
 		box-shadow: inset 0 0 0 1px ${catalogLine};
 		background: repeating-conic-gradient(${catalogLine} 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
 	`),
@@ -147,7 +146,6 @@ const Name = styled("p", [
 const Value = styled("p", [
 	f.responsive(css`
 		${textStyles.p2};
-		margin: 0;
 		opacity: 0.6;
 	`),
 ])

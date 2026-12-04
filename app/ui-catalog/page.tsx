@@ -1,8 +1,10 @@
 import textStyles from "app/styles/text"
+import UniversalLink from "library/link"
 import { PageCommitSignal } from "library/link/usePageTransition"
 import { css, f, styled } from "library/styled"
 
 import Colors from "./Colors"
+import Components from "./Components"
 import TextStyles from "./TextStyles"
 
 export default function UICatalog() {
@@ -10,15 +12,20 @@ export default function UICatalog() {
 		<Wrapper>
 			<PageCommitSignal />
 			<Intro>
+				<BackLink href="/">← Back to home</BackLink>
 				<Title>UI Catalog</Title>
 				<Description>
 					A reference for designers and developers of what this site is built from. Colors and text
 					styles are read directly from the code in app/styles, so this page stays in sync as they
 					change.
 				</Description>
-				<Description>Components: TODO</Description>
+				<Description>
+					Components are shown with dummy data in their main states, so you can see which have been
+					styled for this project and which still use the starter defaults.
+				</Description>
 			</Intro>
 			<Colors />
+			<Components />
 			<TextStyles />
 		</Wrapper>
 	)
@@ -38,6 +45,14 @@ const Intro = styled("header", [
 		display: grid;
 		gap: 16px;
 		max-width: 640px;
+	`),
+])
+
+const BackLink = styled(UniversalLink, [
+	f.responsive(css`
+		${textStyles.p1};
+		justify-self: start;
+		margin-bottom: 24px;
 	`),
 ])
 

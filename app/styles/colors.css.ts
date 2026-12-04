@@ -16,6 +16,14 @@ export const rawColors = {
 	surfaceLight: ["#FDF6EE"],
 	surfaceDark: ["#141414"],
 
+	/** example neutral scales, lightest to darkest. replace with the project's own */
+	light100: ["#FAFAF9"],
+	light200: ["#F0F0EE"],
+	light300: ["#E2E2DF"],
+	dark100: ["#3A3A3A"],
+	dark200: ["#242424"],
+	dark300: ["#121212"],
+
 	// ---------------------------------------------------------------------------
 	// Blog Template 1 Raw Values
 	// NOTE: Placeholder colors from the enzo reference project.
@@ -164,6 +172,12 @@ export const colors = {
 	black: flatColors.black,
 	surfaceLight: flatColors.surfaceLight,
 	surfaceDark: flatColors.surfaceDark,
+	light100: flatColors.light100,
+	light200: flatColors.light200,
+	light300: flatColors.light300,
+	dark100: flatColors.dark100,
+	dark200: flatColors.dark200,
+	dark300: flatColors.dark300,
 	blog1: {
 		...mapToVars(blog1Raw),
 		...mapToVars(blog1FormRaw),
