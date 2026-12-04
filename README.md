@@ -73,10 +73,10 @@ The starter ships internal pages for testing and reference. `app/sitemap.ts` lis
    - remove the "Go to Visual Tests" link from `app/components/Footer.tsx`
    - remove the `/visual-tests` preloader skip from `app/components/Preloader/index.tsx`
    - remove the `videoTestCase` document type: delete `sanity/schemas/documents/videoTestCase.ts` and `scripts/seed-video-tests.ts`, and remove its references in `sanity.config.ts`
-1. Delete the `app/sample-form` folder (`/sample-form`)
-1. Delete the `app/action-test` folder (`/action-test`)
-1. Run `pnpm lint` and fix anything that referenced the deleted files
-1. Check `/sitemap.xml` on the production build: it should list only real site pages
+2. Delete the `app/sample-form` folder (`/sample-form`)
+3. Delete the `app/action-test` folder (`/action-test`)
+4. Run `pnpm lint` and fix anything that referenced the deleted files
+5. Check `/sitemap.xml` on the production build: it should list only real site pages
 
 <!-- Repository Cover -->
 <!-- you can get a nice image by modifying the figma cover, or using the opengraph image -->
