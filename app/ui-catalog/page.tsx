@@ -35,6 +35,7 @@ const Wrapper = styled("div", [
 	f.responsive(css`
 		grid-column: main;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 120px;
 		padding: calc(var(--site-header-height, 0px) + 60px) 0 0;
 	`),

@@ -164,7 +164,6 @@ function mapToVars<T extends Record<string, keyof typeof rawColors>>(
 	}
 }
 
-/** every top-level color here is listed in the UI catalog */
 export const colors = {
 	white: flatColors.white,
 	red: flatColors.red,

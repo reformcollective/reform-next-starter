@@ -142,12 +142,14 @@ export default function FormFieldsDemo() {
 const Wrapper = styled("div", [
 	f.responsive(css`
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	`),
 ])
 
 const Row = styled("div", [
 	f.responsive(css`
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
 		padding: 40px 0;
 		border-bottom: 1px solid ${catalogLine};

@@ -92,6 +92,7 @@ export default function TextStyles() {
 const Wrapper = styled("section", [
 	f.responsive(css`
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 48px;
 	`),
 ])

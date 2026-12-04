@@ -4,7 +4,6 @@ import { css, f, styled } from "library/styled"
 import { catalogFill } from "./catalogStyles"
 import ChevronSVG from "./chevron.inline.svg"
 
-/** native <details>, so no client JS is needed */
 export default function CollapsibleGroup({
 	label,
 	children,

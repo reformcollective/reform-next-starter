@@ -93,7 +93,7 @@ const sampleMetrics = {
 
 export type TextStyleSpec = Parameters<typeof createStyle>[0]
 
-/** add text styles here. `textStyles` is generated from these, and the UI catalog lists them */
+/** add text styles here. `textStyles` is generated from these. */
 export const textStyleSpecs = {
 	h1: {
 		fontFamily: geist,
