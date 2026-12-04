@@ -65,6 +65,19 @@ Full details in `sanity/schemas/blog/README.md`.
 1. Recapture the section preview images in `sanity/schemas/sections/preview/` once the design is in — they are what an editor picks from in the insert menu
 1. If the project has no blog, delete `app/sections/blog`, `app/sections/Blog*.tsx`, `sanity/schemas/blog`, and the two blog sections and their projections
 
+## Pre-launch Cleanup
+
+The starter ships internal pages for testing and reference. `app/sitemap.ts` lists every static route under `app/`, so any of these left in place is published in `sitemap.xml` and can be indexed by search engines. Delete them before the site launches.
+
+1. Delete the `app/visual-tests` folder. Then:
+   - remove the "Go to Visual Tests" link from `app/components/Footer.tsx`
+   - remove the `/visual-tests` preloader skip from `app/components/Preloader/index.tsx`
+   - remove the `videoTestCase` document type: delete `sanity/schemas/documents/videoTestCase.ts` and `scripts/seed-video-tests.ts`, and remove its references in `sanity.config.ts`
+1. Delete the `app/sample-form` folder (`/sample-form`)
+1. Delete the `app/action-test` folder (`/action-test`)
+1. Run `pnpm lint` and fix anything that referenced the deleted files
+1. Check `/sitemap.xml` on the production build: it should list only real site pages
+
 <!-- Repository Cover -->
 <!-- you can get a nice image by modifying the figma cover, or using the opengraph image -->
 <img src="./app/opengraph-image.jpg" alt="Project Name Website Repository" width="100%" style="border-radius: 50px">
