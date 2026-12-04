@@ -21,6 +21,7 @@ export default function Footer({ footerText, links }: NonNullable<FooterQueryRes
 				)}
 				<FooterLink href="/">Go to Home</FooterLink>
 				<FooterLink href="/visual-tests">Go to Visual Tests</FooterLink>
+				<FooterLink href="/ui-catalog">Go to UI Catalog</FooterLink>
 			</Content>
 		</Wrapper>
 	)
