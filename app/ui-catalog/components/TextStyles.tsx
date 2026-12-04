@@ -139,7 +139,6 @@ const Sample = styled("p", {
 const Facts = styled("dl", [
 	f.responsive(css`
 		display: grid;
-		gap: 10px;
 		margin: 0;
 	`),
 ])
@@ -149,6 +148,19 @@ const Fact = styled("div", [
 		display: flex;
 		justify-content: space-between;
 		gap: 16px;
+		padding: 10px 0;
+
+		& + & {
+			border-top: 1px solid ${catalogLine};
+		}
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+		}
 	`),
 ])
 

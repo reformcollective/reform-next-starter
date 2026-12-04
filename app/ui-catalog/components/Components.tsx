@@ -1,6 +1,5 @@
 import FAQAccordion from "app/components/Accordion"
 import textStyles from "app/styles/text"
-import UniversalLink from "library/link"
 import { css, f, styled } from "library/styled"
 
 import { catalogLine } from "./catalogStyles"
@@ -8,6 +7,7 @@ import CollapsibleGroup from "./CollapsibleGroup"
 import { faqItems } from "./dummyData"
 import FormFieldsDemo from "./FormFieldsDemo"
 import Specimen from "./Specimen"
+import TabsDemo from "./TabsDemo"
 
 export default function Components() {
 	return (
@@ -34,18 +34,8 @@ export default function Components() {
 				</FullWidth>
 			</CollapsibleGroup>
 
-			<CollapsibleGroup label="UniversalLink">
-				<Specimens>
-					<Specimen label="Internal link">
-						<UniversalLink href="/">Go to the home page</UniversalLink>
-					</Specimen>
-					<Specimen label="External link">
-						<UniversalLink href="https://example.com">Visit example.com</UniversalLink>
-					</Specimen>
-					<Specimen label="Button">
-						<UniversalLink type="button">Click me</UniversalLink>
-					</Specimen>
-				</Specimens>
+			<CollapsibleGroup label="Tabs">
+				<TabsDemo />
 			</CollapsibleGroup>
 		</Wrapper>
 	)
@@ -63,19 +53,6 @@ const SectionTitle = styled("h2", [
 	f.responsive(css`
 		${textStyles.h2};
 		margin: 0;
-	`),
-])
-
-const Specimens = styled("div", [
-	f.responsive(css`
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 40px;
-		align-items: start;
-		padding: 40px 0;
-	`),
-	f.small(css`
-		grid-template-columns: minmax(0, 1fr);
 	`),
 ])
 

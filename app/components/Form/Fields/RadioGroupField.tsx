@@ -7,9 +7,10 @@ import { Field } from "@base-ui/react/field"
 import { Fieldset } from "@base-ui/react/fieldset"
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { type RefObject } from "react"
+
+import { disabledField, focusRing, formColors, formSizes, formText } from "../formTheme"
 
 interface Option {
 	value: string | null
@@ -98,13 +99,13 @@ export function RadioGroupField({
 							<RadioControl value={itemValue ?? undefined}>
 								<Indicator />
 							</RadioControl>
-							{itemLabel}
+							<LabelText>{itemLabel}</LabelText>
 						</ItemLabel>
 					</Field.Item>
 				))}
 			</Fieldset.Root>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -116,7 +117,8 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
@@ -131,14 +133,23 @@ const Group = styled(RadioGroup, [
 
 const Legend = styled("legend", [
 	f.responsive(css`
-		color: ${colors.black};
-		margin-bottom: 6px;
+		${formText.body};
+		color: ${formColors.text};
+		margin-bottom: ${formSizes.gap};
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
 
@@ -147,8 +158,14 @@ const ItemLabel = styled(Field.Label, [
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		color: ${colors.black};
+		color: ${formColors.text};
 		cursor: pointer;
+	`),
+])
+
+const LabelText = styled("span", [
+	f.responsive(css`
+		${formText.body};
 	`),
 ])
 
@@ -157,21 +174,20 @@ const RadioControl = styled(Radio.Root, [
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 18px;
-		height: 18px;
+		width: ${formSizes.controlSize};
+		height: ${formSizes.controlSize};
 		border-radius: 50%;
-		border: 1px solid #d1d5db;
-		background: white;
+		border: 1px solid ${formColors.control};
+		background: ${formColors.background};
 		cursor: pointer;
 		flex-shrink: 0;
 
 		&:focus-visible {
-			outline: 2px solid ${colors.blue};
-			outline-offset: 2px;
+			${focusRing}
 		}
 
 		&[data-checked] {
-			border-color: ${colors.blue};
+			border-color: ${formColors.accent};
 		}
 	`),
 ])
@@ -181,6 +197,6 @@ const Indicator = styled(Radio.Indicator, [
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: ${colors.blue};
+		background: ${formColors.accent};
 	`),
 ])

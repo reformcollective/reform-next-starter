@@ -5,9 +5,10 @@ import type { Form } from "@base-ui/react/form"
 
 import { Field } from "@base-ui/react/field"
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { type RefObject } from "react"
+
+import { disabledField, focusRingInset, formColors, formSizes, formText } from "../formTheme"
 
 interface NumberFieldProps {
 	/** Identifies the field when a form is submitted. */
@@ -97,13 +98,17 @@ export function NumberField({
 				}
 			>
 				<Group>
-					<Decrement>−</Decrement>
+					<Decrement>
+						<Glyph>−</Glyph>
+					</Decrement>
 					<NumberInput />
-					<Increment>+</Increment>
+					<Increment>
+						<Glyph>+</Glyph>
+					</Increment>
 				</Group>
 			</BaseNumberField.Root>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -115,19 +120,29 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
 const Label = styled(Field.Label, [
 	f.responsive(css`
-		color: ${colors.black};
+		${formText.body};
+		color: ${formColors.text};
 	`),
 ])
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
 
@@ -135,30 +150,37 @@ const Group = styled(BaseNumberField.Group, [
 	f.responsive(css`
 		display: flex;
 		align-items: center;
-		border: 1px solid #e5e7eb;
-		border-radius: 6px;
+		border: 1px solid ${formColors.border};
+		box-sizing: border-box;
+		height: ${formSizes.height};
+		border-radius: ${formSizes.radius};
 		width: fit-content;
+		overflow: hidden;
+
+		[data-invalid] & {
+			border-color: ${formColors.error};
+		}
 	`),
 ])
 
 const NumberInput = styled(BaseNumberField.Input, [
 	f.responsive(css`
+		${formText.body};
 		box-sizing: border-box;
 		width: 56px;
-		height: 40px;
+		height: 100%;
 		border: none;
-		border-left: 1px solid #e5e7eb;
-		border-right: 1px solid #e5e7eb;
+		border-left: 1px solid ${formColors.border};
+		border-right: 1px solid ${formColors.border};
 		text-align: center;
-		font-family: inherit;
-		font-size: 16px;
-		color: ${colors.black};
+		color: ${formColors.text};
 		background: transparent;
 		z-index: 10;
 
+		/* -2px keeps the whole ring inside the group, which clips overflow */
 		&:focus {
-			outline: 2px solid ${colors.blue};
-			outline-offset: -1px;
+			${focusRingInset}
+			outline-offset: -2px;
 		}
 	`),
 ])
@@ -168,25 +190,31 @@ const buttonStyles = [
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 40px;
-		height: 40px;
+		width: ${formSizes.height};
+		height: 100%;
 		border: none;
-		background: #f9fafb;
+		background: ${formColors.surface};
 		cursor: pointer;
-		font-size: 18px;
-		color: ${colors.black};
+		color: ${formColors.text};
 
 		@media (hover: hover) {
 			&:hover {
-				background: #f3f4f6;
+				background: ${formColors.surfaceHover};
 			}
 		}
 
 		&:active {
-			background: #e5e7eb;
+			background: ${formColors.surfaceActive};
 		}
 	`),
 ]
 
 const Decrement = styled(BaseNumberField.Decrement, buttonStyles)
 const Increment = styled(BaseNumberField.Increment, buttonStyles)
+
+/** the buttons are flex containers, so the text style goes on this span instead */
+const Glyph = styled("span", [
+	f.responsive(css`
+		${formText.body};
+	`),
+])

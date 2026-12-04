@@ -16,6 +16,13 @@ export const interestOptions = [
 
 export const cityOptions = ["Berlin", "Lisbon", "Madrid", "Paris", "Rome", "Vienna"]
 
+export const tabItems = [
+	{ value: "design", label: "Design", text: "Shapes the look and feel before anything is built." },
+	{ value: "build", label: "Build", text: "Turns the approved designs into a working site." },
+	{ value: "launch", label: "Launch", text: "Puts the site live and checks it works as expected." },
+	{ value: "archive", label: "Archive", text: "", disabled: true },
+]
+
 /** a plain paragraph block, in the shape Sanity's Portable Text stores it */
 function paragraph(key: string, text: string) {
 	return {

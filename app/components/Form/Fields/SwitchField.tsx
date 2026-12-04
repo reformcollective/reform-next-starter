@@ -5,9 +5,10 @@ import type { Form } from "@base-ui/react/form"
 
 import { Field } from "@base-ui/react/field"
 import { Switch } from "@base-ui/react/switch"
-import { colors } from "app/styles/colors.css"
 import { css, f, styled } from "library/styled"
 import { type RefObject } from "react"
+
+import { disabledField, focusRing, formColors, formMotion, formSizes, formText } from "../formTheme"
 
 interface SwitchFieldProps {
 	/** Identifies the field when a form is submitted. */
@@ -66,7 +67,7 @@ export function SwitchField({
 			actionsRef={actionsRef}
 		>
 			<SwitchLabel>
-				{label}
+				<LabelText>{label}</LabelText>
 				<SwitchControl
 					defaultChecked={defaultChecked}
 					checked={checked}
@@ -76,7 +77,7 @@ export function SwitchField({
 				</SwitchControl>
 			</SwitchLabel>
 			{hint && <Description>{hint}</Description>}
-			<Field.Error />
+			<Field.Error render={<ErrorMessage />} />
 		</StyledFieldRoot>
 	)
 }
@@ -88,7 +89,8 @@ const StyledFieldRoot = styled(Field.Root, [
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 6px;
+		gap: ${formSizes.gap};
+		${disabledField}
 	`),
 ])
 
@@ -97,9 +99,14 @@ const SwitchLabel = styled(Field.Label, [
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		font-weight: 500;
-		color: ${colors.black};
+		color: ${formColors.text};
 		cursor: pointer;
+	`),
+])
+
+const LabelText = styled("span", [
+	f.responsive(css`
+		${formText.body};
 	`),
 ])
 
@@ -115,18 +122,17 @@ const SwitchControl = styled(Switch.Root, [
 		border: none;
 		cursor: pointer;
 		flex-shrink: 0;
-		background: linear-gradient(90deg, ${colors.blue} 35%, #d1d5db 65%);
+		background: linear-gradient(90deg, ${formColors.accent} 35%, ${formColors.control} 65%);
 		background-size: 200% 100%;
 		background-position-x: 100%;
-		transition: background-position-x 125ms ease;
+		transition: background-position-x ${formMotion.duration} ${formMotion.ease};
 
 		&[data-checked] {
 			background-position-x: 0%;
 		}
 
 		&:focus-visible {
-			outline: 2px solid ${colors.blue};
-			outline-offset: 2px;
+			${focusRing}
 		}
 	`),
 ])
@@ -136,9 +142,9 @@ const SwitchThumb = styled(Switch.Thumb, [
 		aspect-ratio: 1 / 1;
 		height: 100%;
 		border-radius: 50%;
-		background: white;
+		background: ${formColors.background};
 		box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
-		transition: translate 125ms ease;
+		transition: translate ${formMotion.duration} ${formMotion.ease};
 		translate: 0 0;
 
 		[data-checked] & {
@@ -149,6 +155,14 @@ const SwitchThumb = styled(Switch.Thumb, [
 
 const Description = styled(Field.Description, [
 	f.responsive(css`
-		color: #6b7280;
+		${formText.small};
+		color: ${formColors.textMuted};
+	`),
+])
+
+const ErrorMessage = styled("div", [
+	f.responsive(css`
+		${formText.small};
+		color: ${formColors.error};
 	`),
 ])
