@@ -3,7 +3,7 @@ on: pull_request
 jobs:
   library:
     # this hash is updated automatically, so if you're resolving a merge conflict, either hash is fine
-    uses: reformcollective/library/.github/workflows/code-checks.yml@c823f71e2be85bad544a60ddc2dca8ef18e20bac
+    uses: reformcollective/library/.github/workflows/code-checks.yml@495b096eda2d7a1dab9d689430a64ec89b9436cd
     secrets:
       SECRETS_JSON: ${{ toJSON(secrets) }}
     with:
