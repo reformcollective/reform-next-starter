@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 
+import { isTestPage } from "app/lib/testPages"
 import { listStaticRoutes } from "library/list-pages"
 import { siteURL } from "library/siteURL"
 import { defineQuery } from "next-sanity"
@@ -22,7 +23,7 @@ interface SitemapDocument {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	// 1) File-based static routes
-	const fileRoutes = listStaticRoutes()
+	const fileRoutes = listStaticRoutes().filter((route) => !isTestPage(route))
 
 	// 2) CMS routes
 	const { data: cmsDocuments } = await sanityFetch({ query: sitemapCmsQuery })

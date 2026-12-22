@@ -11,7 +11,10 @@ Remove each item from the list as you complete it.
 1. Update node with `pnpm runtime set node lts`
 1. Update pnpm with `pnpm self-update`
 1. Update the README.md to add project-specific image and name below
-1. Delete the `app/visual-tests` folder
+1. Delete the test pages and everything that supports them (they return a 404 in production, but shouldn't ship with a project):
+   - the pages: `app/visual-tests`, `app/sample-form`, `app/action-test`, and `public/visual-tests`
+   - `app/lib/testPages.ts` and its use in `app/sitemap.ts`, plus the visual tests link in `app/components/Footer.tsx`
+   - the video fixtures: `scripts/seed-video-tests.ts`, `sanity/schemas/documents/videoTestCase.ts`, and each `videoTestCase` reference in `sanity.config.ts`
 
 ## Online Setup
 
